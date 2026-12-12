@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#1d4ed8" />
-  <title>MathMaster 6 SD — Aplikasi Latihan TKA Matematika 2026</title>
+  <title>Bimbingan Belajar 6 SD — MathMaster &amp; BahasaMaster TKA 2026</title>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -131,8 +131,8 @@
 <body>
   <header class="hero">
     <div class="hero-badge">🎓 EDISI TKA MATEMATIKA SD 2026</div>
-    <h1>MathMaster 6 SD</h1>
-    <p>Aplikasi latihan soal Matematika Kelas 6 SD 100% offline dengan format asli TKA, visual gambar interaktif, dan pembahasan lengkap.</p>
+    <h1>Bimbingan Belajar 6 SD</h1>
+    <p>Seri aplikasi latihan TKA 2026 100% offline untuk Kelas 6 SD: <strong>MathMaster (Matematika)</strong> &amp; <strong>BahasaMaster (Bahasa Indonesia)</strong>.</p>
   </header>
 
   <main class="container">
@@ -144,7 +144,7 @@
         <span class="ref-code-val" id="refCodeDisplay">-</span>
         <button type="button" class="btn btn-copy" id="btnCopyRef">Salin Kode</button>
       </div>
-      <div class="ref-note">Kode ini akan <strong>otomatis terisi</strong> saat Anda membuka aplikasi MathMaster 6 SD untuk mendapatkan <strong>Harga Promo Khusus</strong>.</div>
+      <div class="ref-note">Kode ini akan <strong>otomatis terisi</strong> saat Anda membuka aplikasi MathMaster 6 SD / BahasaMaster 6 SD untuk mendapatkan <strong>Harga Promo Khusus</strong>.</div>
     </div>
 
     <!-- KARTU UNDUH APK -->
@@ -152,7 +152,7 @@
       <h2 class="card-title" style="justify-content:center;margin-bottom:6px;">📲 Unduh Aplikasi Android (APK)</h2>
       <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">Ukuran ringan • Tanpa iklan • Panduan instalasi tersedia di dalam folder Google Drive.</p>
       <a href="https://drive.google.com/drive/folders/1LHXEw58oqoaMWt2rko66ewASP4WcbIDZ" target="_blank" rel="noopener" class="btn btn-download" id="btnDownloadApk">
-        <span>⬇️</span> Unduh MathMaster 6 SD (Google Drive)
+        <span>⬇️</span> Unduh MathMaster &amp; BahasaMaster 6 SD (Google Drive)
       </a>
       <button type="button" class="btn btn-wa" id="btnWaAsk" style="margin-top:10px;">
         <span>💬</span> Tanya / Minta Bantuan Admin via WhatsApp
@@ -191,7 +191,7 @@
       </div>
     </div>
 
-    <footer>MathMaster 6 SD • Persiapan TKA Matematika SD 2026</footer>
+    <footer>Bimbingan Belajar App • MathMaster &amp; BahasaMaster 6 SD (TKA 2026)</footer>
   </main>
 
   <script>
@@ -214,7 +214,7 @@
       let refCode = cleanCode(params.get('ref') || '');
       if (!refCode) {
         const pathSeg = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
-        if (pathSeg && pathSeg.toLowerCase() !== 'index.html' && pathSeg.toLowerCase() !== 'mathmaster6' && pathSeg.length >= 3 && pathSeg.length <= 20) {
+        if (pathSeg && pathSeg.toLowerCase() !== 'index.html' && pathSeg.toLowerCase() !== 'linkreferal' && pathSeg.toLowerCase() !== 'mathmaster6' && pathSeg.length >= 3 && pathSeg.length <= 20) {
           refCode = cleanCode(pathSeg);
         }
       }
@@ -293,7 +293,7 @@
 
       document.getElementById('btnWaAsk').onclick = () => {
         const waNum = WA_PARTS.join('');
-        let msg = 'Halo Admin, saya ingin bertanya tentang aplikasi MathMaster 6 SD.';
+        let msg = 'Halo Admin, saya ingin bertanya tentang aplikasi Bimbingan Belajar 6 SD (MathMaster / BahasaMaster).';
         if (refCode) msg += `\nKode Referral: ${refCode}`;
         window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank');
       };
