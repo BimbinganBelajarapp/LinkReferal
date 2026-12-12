@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>MathMaster 6 SD — Aplikasi Latihan TKA Matematika 2026</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #d97706;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb 55%, #4f46e5);
+      color: #fff; padding: 28px 18px 34px; text-align: center;
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.22);
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(255,255,255,0.18);
+      padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      letter-spacing: 0.3px; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 25px; font-weight: 900; letter-spacing: -0.4px; }
+    .hero p { margin: 0 auto; max-width: 460px; font-size: 13.5px; opacity: 0.92; }
+
+    .container { max-width: 540px; margin: -18px auto 0; padding: 0 14px 40px; }
+
+    .card {
+      background: var(--surface); border-radius: 18px; padding: 18px 16px;
+      margin-bottom: 14px; border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .card-title { font-size: 15.5px; font-weight: 800; margin: 0 0 12px; color: var(--text); }
+
+    /* Referral Box */
+    .ref-card {
+      display: none;
+      background: linear-gradient(135deg, #f0fdf4, #ecfeff);
+      border: 2px solid #4ade80;
+    }
+    .ref-card.show { display: block; }
+    .ref-by { font-size: 12.5px; font-weight: 700; color: #166534; margin-bottom: 8px; }
+    .ref-code-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #fff; border: 1.5px dashed #16a34a; border-radius: 12px; padding: 10px 12px;
+    }
+    .ref-code-val {
+      font-size: 20px; font-weight: 900; color: #15803d; letter-spacing: 1.2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .ref-note { font-size: 11.5px; color: #166534; margin-top: 8px; }
+    .promo-pill {
+      display: inline-block; background: #16a34a; color: #fff;
+      font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 14px 16px; border-radius: 14px; border: none;
+      font-size: 15px; font-weight: 800; cursor: pointer; text-decoration: none;
+      font-family: inherit; transition: transform 0.12s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-download {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.3);
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #fff; box-shadow: 0 5px 14px rgba(22, 163, 74, 0.25);
+      font-size: 14px; padding: 12px 14px;
+    }
+    .btn-copy {
+      width: auto; padding: 8px 13px; font-size: 12.5px; border-radius: 10px;
+      background: var(--success); color: #fff; flex-shrink: 0;
+    }
+
+    /* Feature List */
+    .feat-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+    .feat-list li {
+      display: flex; gap: 10px; align-items: flex-start; font-size: 13.2px; color: #334155;
+    }
+    .feat-ico { font-size: 17px; flex-shrink: 0; line-height: 1.3; }
+
+    /* Pricing Grid */
+    .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .plan-box {
+      position: relative; background: #f8fafc; border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 12px 10px; text-align: center;
+    }
+    .plan-box.highlight { background: var(--primary-soft); border-color: var(--primary); }
+    .plan-badge {
+      position: absolute; top: -8px; right: 8px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    }
+    .plan-name { font-size: 13px; font-weight: 800; color: var(--text); }
+    .plan-price { font-size: 17px; font-weight: 900; color: var(--primary-dark); margin: 3px 0; }
+    .plan-sub { font-size: 11px; color: var(--success); font-weight: 700; }
+    .strike { text-decoration: line-through; color: #94a3b8; font-weight: 700; font-size: 12px; display: block; line-height: 1.1; }
+
+    /* Steps */
+    .steps { margin: 0; padding-left: 18px; font-size: 13px; color: #334155; }
+    .steps li { margin-bottom: 7px; }
+    .tip-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b;
+      border-radius: 10px; padding: 10px 12px; font-size: 12px; color: #92400e; margin-top: 10px;
+    }
+
+    footer { text-align: center; font-size: 11.5px; color: var(--muted); padding: 6px 0 18px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-badge">🎓 EDISI TKA MATEMATIKA SD 2026</div>
+    <h1>MathMaster 6 SD</h1>
+    <p>Aplikasi latihan soal Matematika Kelas 6 SD 100% offline dengan format asli TKA, visual gambar interaktif, dan pembahasan lengkap.</p>
+  </header>
+
+  <main class="container">
+    <!-- KARTU KODE REFERRAL OTOMATIS -->
+    <div class="card ref-card" id="refCard">
+      <div class="promo-pill">🎉 DISKON KHUSUS REFERRAL AKTIF (HEMAT S/D Rp50.000)</div>
+      <div class="ref-by" id="refByText">🎁 Kode Referral Khusus Anda</div>
+      <div class="ref-code-row">
+        <span class="ref-code-val" id="refCodeDisplay">-</span>
+        <button type="button" class="btn btn-copy" id="btnCopyRef">Salin Kode</button>
+      </div>
+      <div class="ref-note">Kode ini akan <strong>otomatis terisi</strong> saat Anda membuka aplikasi MathMaster 6 SD untuk mendapatkan <strong>Harga Promo Khusus</strong>.</div>
+    </div>
+
+    <!-- KARTU UNDUH APK -->
+    <div class="card" style="text-align:center;">
+      <h2 class="card-title" style="justify-content:center;margin-bottom:6px;">📲 Unduh Aplikasi Android (APK)</h2>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 14px;">Ukuran ringan • Tanpa iklan • Panduan instalasi tersedia di dalam folder Google Drive.</p>
+      <a href="https://drive.google.com/drive/folders/1LHXEw58oqoaMWt2rko66ewASP4WcbIDZ" target="_blank" rel="noopener" class="btn btn-download" id="btnDownloadApk">
+        <span>⬇️</span> Unduh MathMaster 6 SD (Google Drive)
+      </a>
+      <button type="button" class="btn btn-wa" id="btnWaAsk" style="margin-top:10px;">
+        <span>💬</span> Tanya / Minta Bantuan Admin via WhatsApp
+      </button>
+    </div>
+
+    <!-- DAFTAR HARGA DINAMIS -->
+    <div class="card">
+      <h2 class="card-title" id="priceCardTitle">💳 Pilihan Paket Berlangganan</h2>
+      <div class="plan-grid" id="planGrid"></div>
+    </div>
+
+    <!-- FITUR UTAMA -->
+    <div class="card">
+      <h2 class="card-title">✨ Keunggulan MathMaster 6 SD</h2>
+      <ul class="feat-list">
+        <li><span class="feat-ico">🎯</span><span><strong>Sesuai Kisi-Kisi TKA 2026:</strong> Mencakup 3 bentuk soal asli (PG Sederhana, PGK MCMA, dan PGK Kategori Benar/Salah) + Soal Grup.</span></li>
+        <li><span class="feat-ico">⏱️</span><span><strong>Simulasi Tryout CBT:</strong> 30 soal / 75 menit lengkap dengan tombol <em>Ragu-Ragu</em> dan Panel Nomor Soal.</span></li>
+        <li><span class="feat-ico">♾️</span><span><strong>Soal &amp; Gambar Tak Terbatas:</strong> Mesin pembuat soal otomatis lengkap dengan visual grafik, bangun ruang 3D, jam sudut, hingga gelas ukur.</span></li>
+        <li><span class="feat-ico">📕</span><span><strong>Buku Kesalahan &amp; Pembahasan:</strong> Kunci jawaban lengkap dengan langkah pengerjaan, plus remedial otomatis untuk soal yang salah.</span></li>
+        <li><span class="feat-ico">📶</span><span><strong>100% Offline &amp; Bebas Iklan:</strong> Anak fokus belajar tanpa distraksi iklan atau boros kuota internet.</span></li>
+      </ul>
+    </div>
+
+    <!-- CARA INSTAL & AKTIVASI -->
+    <div class="card">
+      <h2 class="card-title">📋 Cara Instal &amp; Aktivasi (3 Menit)</h2>
+      <ol class="steps">
+        <li>Tekan tombol <strong>Unduh MathMaster 6 SD</strong> di atas, lalu unduh file APK dari Google Drive.</li>
+        <li>Buka file APK di HP Android Anda dan tekan <strong>Instal</strong>.</li>
+        <li>Saat aplikasi dibuka, pilih paket langganan, pastikan <strong>Kode Referral</strong> sudah terisi untuk mendapat harga diskon, lalu klik <strong>Aktivasi via WhatsApp</strong>.</li>
+        <li>Setelah transfer terkonfirmasi, Admin akan mengirim <strong>Aktivasi ID</strong> untuk membuka seluruh fitur aplikasi.</li>
+      </ol>
+      <div class="tip-box">
+        <strong>Info Pengguna HP Samsung:</strong> Jika muncul <em>"Pemblokir Otomatis"</em> saat instal APK, nonaktifkan sementara lewat <strong>Pengaturan → Keamanan dan privasi → Pemblokir Otomatis</strong>, instal aplikasi, lalu aktifkan kembali.
+      </div>
+    </div>
+
+    <footer>MathMaster 6 SD • Persiapan TKA Matematika SD 2026</footer>
+  </main>
+
+  <script>
+    (function() {
+      const FB_URL = 'https://mathmaster-affiliate-default-rtdb.asia-southeast1.firebasedatabase.app';
+      const WA_PARTS = ['62813', '3297', '3527'];
+
+      const PLANS = [
+        { name: '1 Bulan',  normal: 'Rp25.000',  ref: 'Rp19.000',  save: 'Hemat Rp6rb',  sub: '30 Hari Penuh', badge: '' },
+        { name: '3 Bulan',  normal: 'Rp65.000',  ref: 'Rp49.000',  save: 'Hemat Rp16rb', sub: '90 Hari Penuh', badge: 'Favorit', hi: true },
+        { name: '6 Bulan',  normal: 'Rp119.000', ref: 'Rp89.000',  save: 'Hemat Rp30rb', sub: '180 Hari Penuh', badge: '' },
+        { name: '12 Bulan', normal: 'Rp199.000', ref: 'Rp149.000', save: 'Hemat Rp50rb', sub: '365 Hari Penuh', badge: 'Terhemat' }
+      ];
+
+      function cleanCode(s) {
+        return String(s || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      let refCode = cleanCode(params.get('ref') || '');
+      if (!refCode) {
+        const pathSeg = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+        if (pathSeg && pathSeg.toLowerCase() !== 'index.html' && pathSeg.toLowerCase() !== 'mathmaster6' && pathSeg.length >= 3 && pathSeg.length <= 20) {
+          refCode = cleanCode(pathSeg);
+        }
+      }
+
+      // Render Pricing (Promo Strikethrough if refCode exists, Normal otherwise)
+      const planGrid = document.getElementById('planGrid');
+      const priceTitle = document.getElementById('priceCardTitle');
+      if (refCode) {
+        priceTitle.innerHTML = '🎉 Harga Khusus Kode Referral <span style="color:#16a34a;">(' + refCode + ')</span>';
+      }
+      planGrid.innerHTML = PLANS.map(p => `
+        <div class="plan-box ${p.hi ? 'highlight' : ''}">
+          ${p.badge ? `<span class="plan-badge">${p.badge}</span>` : ''}
+          <div class="plan-name">${p.name}</div>
+          ${refCode ? `<span class="strike">${p.normal}</span>` : ''}
+          <div class="plan-price">${refCode ? p.ref : p.normal}</div>
+          <div class="plan-sub">${refCode ? p.save : p.sub}</div>
+        </div>
+      `).join('');
+
+      // Save pending referral by Public IP to Firebase (Deferred Attribution)
+      function recordPendingRefByIp(code) {
+        fetch('https://api.ipify.org?format=json')
+          .then(r => r.ok ? r.json() : null)
+          .then(d => {
+            if (!d || !d.ip) return;
+            const ipKey = d.ip.replace(/[^a-zA-Z0-9]/g, '_');
+            fetch(`${FB_URL}/pending_refs/${ipKey}.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ref: code, ts: Date.now() })
+            }).catch(() => {});
+          })
+          .catch(() => {});
+      }
+
+      const refCard = document.getElementById('refCard');
+      const refCodeDisplay = document.getElementById('refCodeDisplay');
+      const refByText = document.getElementById('refByText');
+      const btnCopyRef = document.getElementById('btnCopyRef');
+      const btnDownload = document.getElementById('btnDownloadApk');
+
+      if (refCode) {
+        refCard.classList.add('show');
+        refCodeDisplay.textContent = refCode;
+        recordPendingRefByIp(refCode);
+
+        fetch(`${FB_URL}/affiliates/${encodeURIComponent(refCode)}.json`)
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (data && data.name) {
+              refByText.textContent = `🤝 Direkomendasikan oleh: ${data.name}`;
+            }
+          })
+          .catch(() => {});
+
+        btnCopyRef.onclick = () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(refCode).then(() => {
+              btnCopyRef.textContent = 'Tersalin ✓';
+              setTimeout(() => { btnCopyRef.textContent = 'Salin Kode'; }, 1600);
+            }).catch(() => prompt('Salin Kode Referral:', refCode));
+          } else {
+            prompt('Salin Kode Referral:', refCode);
+          }
+        };
+
+        // Backup: auto-copy ref code to clipboard when user taps Download
+        btnDownload.addEventListener('click', () => {
+          recordPendingRefByIp(refCode);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(refCode).catch(() => {});
+          }
+        });
+      }
+
+      document.getElementById('btnWaAsk').onclick = () => {
+        const waNum = WA_PARTS.join('');
+        let msg = 'Halo Admin, saya ingin bertanya tentang aplikasi MathMaster 6 SD.';
+        if (refCode) msg += `\nKode Referral: ${refCode}`;
+        window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, '_blank');
+      };
+    })();
+  </script>
+</body>
+</html>
